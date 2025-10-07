@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Merged Extension (4-in-1 Fixed)",
+  "version": "1.0",
+  "description": "Combination of 4 extensions into one (fixed references).",
+  "permissions": [
+    "activeTab",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://start.adspower.net/*"
+  ],
+  "background": {
+    "service_worker": "background_combined.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "scroll/humanSim.js",
+        "scroll/content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "cook/content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "youtube/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
